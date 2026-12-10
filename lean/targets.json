@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071545-159F-bruda-2026-subsequence-frequency-degree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p$ be a binary word of length $\\ell$ with $r\\ge 2$ runs, meaning maximal consecutive blocks of equal bits. Write their lengths in order as $a_1,\\ldots,a_r$. An occurrence of $p$ in $w$ is a strictly increasing tuple of positions in $w$ whose bits spell $p$. For $k\\ge 1$, let $B_p(n,k)$ count the binary words of length $n$ with exactly $k$ occurrences of $p$.\n\nBy Bruda's Theorem 1.4, $B_p(n,k)$ agrees for all sufficiently large $n$ with a polynomial of degree at most $D=\\ell-r+1$. The zero polynomial has degree $-\\infty$. Prove that the eventual polynomial has degree exactly $D$ if and only if one of the following cases holds.\n\n1. Some run has length $1$.\n2. All runs have length at least $2$ and $r=2$. Set $a=a_1$ and $b=a_2$. There are integers $b\\le m\\le b+k-1$ and $a\\le u_1\\le\\cdots\\le u_{m-b+1}\\le a+k-1$ such that\n\n   $$k=\\sum_{j=1}^{m-b+1}\\binom{m-j}{b-1}\\binom{u_j}{a}.$$\n\n3. All runs have length at least $2$ and $r\\ge 3$. There are integers $a_1\\le A\\le a_1+k-1$ and $a_r\\le B\\le a_r+k-1$ such that\n\n   $$k=\\binom{A}{a_1}\\binom{B}{a_r}.$$",
+          "title": "Bruda's maximum-degree question for binary subsequence frequencies",
+          "value": "The run lengths and the prescribed occurrence count give a finite arithmetic test for when the degree bound is attained."
+        },
+        "zh": {
+          "statement": "设 $p$ 是长度为 $\\ell$ 的二进制词，有 $r\\ge 2$ 个游程。游程是由相同字母组成的极大连续块，依次记其长度为 $a_1,\\ldots,a_r$。$p$ 在词 $w$ 中的一次出现是指从 $w$ 中按位置严格递增选取字母，所得序列恰为 $p$。对 $k\\ge 1$，记 $B_p(n,k)$ 为长度为 $n$ 且恰有 $k$ 次出现 $p$ 的二进制词数。\n\n由 Bruda 的定理 1.4，当 $n$ 充分大时，$B_p(n,k)$ 等于一个次数至多为 $D=\\ell-r+1$ 的多项式。规定零多项式的次数为 $-\\infty$。证明该多项式的次数恰为 $D$ 当且仅当满足以下一种情形。\n\n1. 存在长度为 $1$ 的游程。\n2. 所有游程的长度至少为 $2$，且 $r=2$。记 $a=a_1$、$b=a_2$。存在整数 $b\\le m\\le b+k-1$ 与 $a\\le u_1\\le\\cdots\\le u_{m-b+1}\\le a+k-1$，使得\n\n   $$k=\\sum_{j=1}^{m-b+1}\\binom{m-j}{b-1}\\binom{u_j}{a}.$$\n\n3. 所有游程的长度至少为 $2$，且 $r\\ge 3$。存在整数 $a_1\\le A\\le a_1+k-1$ 与 $a_r\\le B\\le a_r+k-1$，使得\n\n   $$k=\\binom{A}{a_1}\\binom{B}{a_r}.$$",
+          "title": "Bruda 关于二进制词子序列频数的最高次数问题",
+          "value": "由游程长度和指定的出现次数，可以通过有限的算术检验判定次数是否达到上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Glenn Bruda"
+        ],
+        "locator": "§4.2, final sentence, printed and PDF p. 19. Definitions 1.1–1.3 and Theorem 1.4, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Bruda proved the degree bound and two sufficient conditions in Theorem 1.4. In §4.2 he credits Valentino Vito with the example $p=0011$, $k=5$ showing that the two conditions do not exhaust the equality cases. Scott Schubr gave the full binary classification in Theorem 1.1 of the cited work. The TrureTuring dossier reproduces it and records the bounded binomial-sum test for two runs.",
+        "revision": "3edfd87a10f4ff9b000e233db66e824c9e2c7114",
+        "sha256": "a205b61dda4dd107cdfadff7693de4213341308c705b04b84b8f5a1b1021be57"
+      },
+      "state": "preparing",
+      "target_digest": "e1ac90a92485caf2b88c7d8bec75215072a93812cdd79eda1ac1f1c9814a0890"
+    }
+  }
 }
