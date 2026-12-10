@@ -24,6 +24,30 @@
           "value": "由游程长度和指定的出现次数，可以通过有限的算术检验判定次数是否达到上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes two runs and k equal to one. A singleton can occur anywhere. The zero polynomial has bottom degree, and the one-run and zero-count regimes lie outside the stated hypotheses.",
+        "correspondence": {
+          "conclusion": "For each such pattern and count, the existence of a rational polynomial of degree exactly the bound that eventually agrees with the count is equivalent to the three arithmetic cases.",
+          "correspondence": "Positive run lengths make the natural subtraction agree with the ordinary degree bound. The finite monotone sequence uses zero-based indices in Lean. Polynomial degree in WithBot treats the zero polynomial as bottom.",
+          "definitions": "The binary pattern is built from positive run lengths and a starting bit. The count of length-n host words uses the multiplicity of the pattern among sublists of the specified length.",
+          "hypotheses": "The pattern has at least two runs, every run length is positive, and the prescribed occurrence count is a positive integer. The host length ranges over the natural numbers.",
+          "reviewer": "site-review-QbeJUlpempiw9mTW1ZACUleZ-q1HrvNQ7jHSlwoy-BY",
+          "scope": "The frozen proposition covers the binary equality question of §4.2 for every positive occurrence count. Bruda gives the bound and partial criteria. Schubr gives the full written classification, and the pinned TrureTuring dossier records the bounded two-run form.",
+          "source_statement": "Bruda §4.2 asks for a complete determination of when the eventual binary counting polynomial reaches the bound in Theorem 1.4. The frozen proposition supplies the full explicit criterion recorded in the pinned dossier."
+        },
+        "dependencies": "The Lean target imports Mathlib and defines its count locally. The source supplies the eventual degree bound. The pinned TrureTuring count lemma relates two occurrence-count interfaces for a single host word.",
+        "domains": "Both alphabets are binary. The starting bit ranges over Bool, the run lengths and count over positive naturals under the stated hypotheses, and the host length over all naturals.",
+        "evidence": {
+          "audit_sha256": "e71404aa6ad0ea98ff6b8d16c2f603ffcb2f7a3977167ef3dc3159fc63787d87",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e08fcaf09094318286b1bd0d0570495e25d7065d325b917bc9df59d8636a157b"
+        },
+        "nonvacuity": "For two runs of length two and k equal to one, m and the sole u entry can both be two, so the arithmetic condition is attained. The pattern itself contains exactly one occurrence of itself.",
+        "preparer": "site-publication-3edfd87a10f4ff9b000e233db66e824c9e2c7114",
+        "reviewer": "site-review-QbeJUlpempiw9mTW1ZACUleZ-q1HrvNQ7jHSlwoy-BY",
+        "source_sha256": "a205b61dda4dd107cdfadff7693de4213341308c705b04b84b8f5a1b1021be57",
+        "target_digest": "e1ac90a92485caf2b88c7d8bec75215072a93812cdd79eda1ac1f1c9814a0890"
+      },
       "source": {
         "authors": [
           "Glenn Bruda"
@@ -34,7 +58,7 @@
         "revision": "3edfd87a10f4ff9b000e233db66e824c9e2c7114",
         "sha256": "a205b61dda4dd107cdfadff7693de4213341308c705b04b84b8f5a1b1021be57"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e1ac90a92485caf2b88c7d8bec75215072a93812cdd79eda1ac1f1c9814a0890"
     }
   }

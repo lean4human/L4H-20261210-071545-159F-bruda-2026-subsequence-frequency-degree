@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ be a binary word of length $\\ell$ with $r\\ge 2$ runs, meaning maximal consecutive blocks of equal bits. Write their lengths in order as $a_1,\\ldots,a_r$.",
+      "id": "binary-runs",
+      "lean_fragment": "/-- Form a binary pattern from its initial bit and positive run lengths. -/\ndef brudaBinaryPattern (initialBit : Bool) : List ℕ → List Bool\n  | [] => []\n  | runLength :: remainingRuns =>\n      List.replicate runLength initialBit ++ brudaBinaryPattern (!initialBit) remainingRuns",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The alphabet is $\\{0,1\\}$. The count $k$ is any positive integer, and the word length $n$ ranges over the natural numbers.",
+      "id": "natural-parameters",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (initialBit : Bool) (runLengths : List ℕ) (k : ℕ),\n    2 ≤ runLengths.length → (∀ a ∈ runLengths, 0 < a) → 0 < k →\n      let pattern := brudaBinaryPattern initialBit runLengths",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An occurrence of $p$ in $w$ is a strictly increasing tuple of positions in $w$ whose bits spell $p$. For $k\\ge 1$, let $B_p(n,k)$ count the binary words of length $n$ with exactly $k$ occurrences of $p$.",
+      "id": "position-multiplicity",
+      "lean_fragment": "/-- Count length-n binary words with exactly k position selections spelling the pattern. -/\ndef brudaFrequencyCount (pattern : List Bool) (n k : ℕ) : ℕ :=\n  (Finset.univ.filter fun word : Fin n → Bool =>\n    ((List.ofFn word).sublistsLen pattern.length).count pattern = k).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "By Bruda's Theorem 1.4, $B_p(n,k)$ agrees for all sufficiently large $n$ with a polynomial of degree at most $D=\\ell-r+1$. The zero polynomial has degree $-\\infty$. Prove that the eventual polynomial has degree exactly $D$ if and only if one of the following cases holds.",
+      "id": "eventual-degree-equivalence",
+      "lean_fragment": "      let pattern := brudaBinaryPattern initialBit runLengths\n      let degreeBound := pattern.length - runLengths.length + 1\n      (∃ P : Polynomial ℚ,\n        P.degree = (degreeBound : WithBot ℕ) ∧\n        ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n          P.eval (n : ℚ) = (brudaFrequencyCount pattern n k : ℚ)) ↔\n        brudaMaximalDegreeCriterion runLengths k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. Some run has length $1$.",
+      "id": "singleton-run",
+      "lean_fragment": "/-- The three cases in the classification associated with Bruda §4.2. -/\ndef brudaMaximalDegreeCriterion (runLengths : List ℕ) (k : ℕ) : Prop :=\n  1 ∈ runLengths ∨\n    (1 ∉ runLengths ∧\n      ((runLengths.length = 2 ∧\n        brudaTwoRunCriterion (runLengths.headD 0) (runLengths.reverse.headD 0) k) ∨\n       (3 ≤ runLengths.length ∧\n        brudaBoundaryCriterion (runLengths.headD 0) (runLengths.reverse.headD 0) k)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. All runs have length at least $2$ and $r=2$. Set $a=a_1$ and $b=a_2$. There are integers $b\\le m\\le b+k-1$ and $a\\le u_1\\le\\cdots\\le u_{m-b+1}\\le a+k-1$ such that\n\n   $$k=\\sum_{j=1}^{m-b+1}\\binom{m-j}{b-1}\\binom{u_j}{a}.$$",
+      "id": "two-run-sum",
+      "lean_fragment": "/-- The bounded binomial sum for a pattern with two runs of lengths a and b. -/\ndef brudaTwoRunCriterion (a b k : ℕ) : Prop :=\n  ∃ (m : ℕ) (u : Fin (m + 1 - b) → ℕ),\n    b ≤ m ∧ m ≤ b + k - 1 ∧ Monotone u ∧\n    (∀ j, a ≤ u j ∧ u j ≤ a + k - 1) ∧\n    (∑ j : Fin (m + 1 - b),\n      Nat.choose (m - (j.val + 1)) (b - 1) * Nat.choose (u j) a) = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. All runs have length at least $2$ and $r\\ge 3$. There are integers $a_1\\le A\\le a_1+k-1$ and $a_r\\le B\\le a_r+k-1$ such that\n\n   $$k=\\binom{A}{a_1}\\binom{B}{a_r}.$$",
+      "id": "boundary-product",
+      "lean_fragment": "/-- The binomial product for the two boundary run lengths a and b. -/\ndef brudaBoundaryCriterion (a b k : ℕ) : Prop :=\n  ∃ A B : ℕ,\n    a ≤ A ∧ A ≤ a + k - 1 ∧ b ≤ B ∧ B ≤ b + k - 1 ∧\n    Nat.choose A a * Nat.choose B b = k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3edfd87a10f4ff9b000e233db66e824c9e2c7114",
+  "reading": {
+    "en": {
+      "contribution": "The target states a finite arithmetic criterion for maximum degree. It treats a singleton run, a two-run pattern, and a pattern with at least three runs.",
+      "credit": "Glenn Bruda posed the classification question. Valentino Vito showed that Bruda’s two sufficient conditions are incomplete. Scott Schubr gave the full written classification, and the pinned TrureTuring dossier records the bounded two-run arithmetic form.",
+      "motivation": "Theorem 1.4 bounds the eventual degree of the binary subsequence-frequency count. Section 4.2 asks which patterns and positive occurrence counts attain that bound.",
+      "statement": "Let $p$ be a binary word of length $\\ell$ with $r\\ge 2$ runs, meaning maximal consecutive blocks of equal bits. Write their lengths in order as $a_1,\\ldots,a_r$. An occurrence of $p$ in $w$ is a strictly increasing tuple of positions in $w$ whose bits spell $p$. For $k\\ge 1$, let $B_p(n,k)$ count the binary words of length $n$ with exactly $k$ occurrences of $p$.\n\nBy Bruda's Theorem 1.4, $B_p(n,k)$ agrees for all sufficiently large $n$ with a polynomial of degree at most $D=\\ell-r+1$. The zero polynomial has degree $-\\infty$. Prove that the eventual polynomial has degree exactly $D$ if and only if one of the following cases holds.\n\n1. Some run has length $1$.\n2. All runs have length at least $2$ and $r=2$. Set $a=a_1$ and $b=a_2$. There are integers $b\\le m\\le b+k-1$ and $a\\le u_1\\le\\cdots\\le u_{m-b+1}\\le a+k-1$ such that\n\n   $$k=\\sum_{j=1}^{m-b+1}\\binom{m-j}{b-1}\\binom{u_j}{a}.$$\n\n3. All runs have length at least $2$ and $r\\ge 3$. There are integers $a_1\\le A\\le a_1+k-1$ and $a_r\\le B\\le a_r+k-1$ such that\n\n   $$k=\\binom{A}{a_1}\\binom{B}{a_r}.$$",
+      "title": "Bruda's maximum-degree question for binary subsequence frequencies"
+    },
+    "zh": {
+      "contribution": "冻结目标把取等写成可检验的有限算术判据，涵盖含单字母游程、两个游程及至少三个游程三类情形。",
+      "credit": "Glenn Bruda 提出完整刻画问题。Valentino Vito 给出原有充分条件无法覆盖的例子。Scott Schubr 给出完整书面分类，固定的 TrureTuring 档案登记双游程判据的有界算术形式。",
+      "motivation": "Bruda 的定理 1.4 给出二进制词子序列频数计数的最终次数上界。第 4.2 节要求刻画哪些模式词和正频数达到这一上界。",
+      "statement": "设 $p$ 是长度为 $\\ell$ 的二进制词，有 $r\\ge 2$ 个游程。游程是由相同字母组成的极大连续块，依次记其长度为 $a_1,\\ldots,a_r$。$p$ 在词 $w$ 中的一次出现是指从 $w$ 中按位置严格递增选取字母，所得序列恰为 $p$。对 $k\\ge 1$，记 $B_p(n,k)$ 为长度为 $n$ 且恰有 $k$ 次出现 $p$ 的二进制词数。\n\n由 Bruda 的定理 1.4，当 $n$ 充分大时，$B_p(n,k)$ 等于一个次数至多为 $D=\\ell-r+1$ 的多项式。规定零多项式的次数为 $-\\infty$。证明该多项式的次数恰为 $D$ 当且仅当满足以下一种情形。\n\n1. 存在长度为 $1$ 的游程。\n2. 所有游程的长度至少为 $2$，且 $r=2$。记 $a=a_1$、$b=a_2$。存在整数 $b\\le m\\le b+k-1$ 与 $a\\le u_1\\le\\cdots\\le u_{m-b+1}\\le a+k-1$，使得\n\n   $$k=\\sum_{j=1}^{m-b+1}\\binom{m-j}{b-1}\\binom{u_j}{a}.$$\n\n3. 所有游程的长度至少为 $2$，且 $r\\ge 3$。存在整数 $a_1\\le A\\le a_1+k-1$ 与 $a_r\\le B\\le a_r+k-1$，使得\n\n   $$k=\\binom{A}{a_1}\\binom{B}{a_r}.$$",
+      "title": "Bruda 关于二进制词子序列频数的最高次数问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071545-159F-bruda-2026-subsequence-frequency-degree",
+  "review_scope": {
+    "boundary_cases": "The target includes two runs and k equal to one. A singleton can occur anywhere. The zero polynomial has bottom degree, and the one-run and zero-count regimes lie outside the stated hypotheses.",
+    "correspondence": {
+      "conclusion": "For each such pattern and count, the existence of a rational polynomial of degree exactly the bound that eventually agrees with the count is equivalent to the three arithmetic cases.",
+      "correspondence": "Positive run lengths make the natural subtraction agree with the ordinary degree bound. The finite monotone sequence uses zero-based indices in Lean. Polynomial degree in WithBot treats the zero polynomial as bottom.",
+      "definitions": "The binary pattern is built from positive run lengths and a starting bit. The count of length-n host words uses the multiplicity of the pattern among sublists of the specified length.",
+      "hypotheses": "The pattern has at least two runs, every run length is positive, and the prescribed occurrence count is a positive integer. The host length ranges over the natural numbers.",
+      "reviewer": "site-review-QbeJUlpempiw9mTW1ZACUleZ-q1HrvNQ7jHSlwoy-BY",
+      "scope": "The frozen proposition covers the binary equality question of §4.2 for every positive occurrence count. Bruda gives the bound and partial criteria. Schubr gives the full written classification, and the pinned TrureTuring dossier records the bounded two-run form.",
+      "source_statement": "Bruda §4.2 asks for a complete determination of when the eventual binary counting polynomial reaches the bound in Theorem 1.4. The frozen proposition supplies the full explicit criterion recorded in the pinned dossier."
+    },
+    "dependencies": "The Lean target imports Mathlib and defines its count locally. The source supplies the eventual degree bound. The pinned TrureTuring count lemma relates two occurrence-count interfaces for a single host word.",
+    "domains": "Both alphabets are binary. The starting bit ranges over Bool, the run lengths and count over positive naturals under the stated hypotheses, and the host length over all naturals.",
+    "nonvacuity": "For two runs of length two and k equal to one, m and the sole u entry can both be two, so the arithmetic condition is attained. The pattern itself contains exactly one occurrence of itself.",
+    "preparer": "site-publication-3edfd87a10f4ff9b000e233db66e824c9e2c7114",
+    "reviewer": "site-review-QbeJUlpempiw9mTW1ZACUleZ-q1HrvNQ7jHSlwoy-BY",
+    "source_sha256": "a205b61dda4dd107cdfadff7693de4213341308c705b04b84b8f5a1b1021be57",
+    "target_digest": "e1ac90a92485caf2b88c7d8bec75215072a93812cdd79eda1ac1f1c9814a0890"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Glenn Bruda"
+    ],
+    "locator": "§4.2, final sentence, printed and PDF p. 19. Definitions 1.1–1.3 and Theorem 1.4, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Bruda proved the degree bound and two sufficient conditions in Theorem 1.4. In §4.2 he credits Valentino Vito with the example $p=0011$, $k=5$ showing that the two conditions do not exhaust the equality cases. Scott Schubr gave the full binary classification in Theorem 1.1 of the cited work. The TrureTuring dossier reproduces it and records the bounded binomial-sum test for two runs.",
+    "revision": "3edfd87a10f4ff9b000e233db66e824c9e2c7114",
+    "sha256": "a205b61dda4dd107cdfadff7693de4213341308c705b04b84b8f5a1b1021be57"
+  },
+  "source_digest": "a205b61dda4dd107cdfadff7693de4213341308c705b04b84b8f5a1b1021be57",
+  "sources": {
+    "README.md": {
+      "sha256": "a205b61dda4dd107cdfadff7693de4213341308c705b04b84b8f5a1b1021be57"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Form a binary pattern from its initial bit and positive run lengths. -/\ndef brudaBinaryPattern (initialBit : Bool) : List ℕ → List Bool\n  | [] => []\n  | runLength :: remainingRuns =>\n      List.replicate runLength initialBit ++ brudaBinaryPattern (!initialBit) remainingRuns\n\n/-- Count length-n binary words with exactly k position selections spelling the pattern. -/\ndef brudaFrequencyCount (pattern : List Bool) (n k : ℕ) : ℕ :=\n  (Finset.univ.filter fun word : Fin n → Bool =>\n    ((List.ofFn word).sublistsLen pattern.length).count pattern = k).card\n\n/-- The bounded binomial sum for a pattern with two runs of lengths a and b. -/\ndef brudaTwoRunCriterion (a b k : ℕ) : Prop :=\n  ∃ (m : ℕ) (u : Fin (m + 1 - b) → ℕ),\n    b ≤ m ∧ m ≤ b + k - 1 ∧ Monotone u ∧\n    (∀ j, a ≤ u j ∧ u j ≤ a + k - 1) ∧\n    (∑ j : Fin (m + 1 - b),\n      Nat.choose (m - (j.val + 1)) (b - 1) * Nat.choose (u j) a) = k\n\n/-- The binomial product for the two boundary run lengths a and b. -/\ndef brudaBoundaryCriterion (a b k : ℕ) : Prop :=\n  ∃ A B : ℕ,\n    a ≤ A ∧ A ≤ a + k - 1 ∧ b ≤ B ∧ B ≤ b + k - 1 ∧\n    Nat.choose A a * Nat.choose B b = k\n\n/-- The three cases in the classification associated with Bruda §4.2. -/\ndef brudaMaximalDegreeCriterion (runLengths : List ℕ) (k : ℕ) : Prop :=\n  1 ∈ runLengths ∨\n    (1 ∉ runLengths ∧\n      ((runLengths.length = 2 ∧\n        brudaTwoRunCriterion (runLengths.headD 0) (runLengths.reverse.headD 0) k) ∨\n       (3 ≤ runLengths.length ∧\n        brudaBoundaryCriterion (runLengths.headD 0) (runLengths.reverse.headD 0) k)))\n\n/-- Degree equality for the eventual polynomial in Bruda §4.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (initialBit : Bool) (runLengths : List ℕ) (k : ℕ),\n    2 ≤ runLengths.length → (∀ a ∈ runLengths, 0 < a) → 0 < k →\n      let pattern := brudaBinaryPattern initialBit runLengths\n      let degreeBound := pattern.length - runLengths.length + 1\n      (∃ P : Polynomial ℚ,\n        P.degree = (degreeBound : WithBot ℕ) ∧\n        ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n          P.eval (n : ℚ) = (brudaFrequencyCount pattern n k : ℚ)) ↔\n        brudaMaximalDegreeCriterion runLengths k\n",
+    "state": "preparing",
+    "target_digest": "e1ac90a92485caf2b88c7d8bec75215072a93812cdd79eda1ac1f1c9814a0890"
+  },
+  "target_id": "proposition"
+}
