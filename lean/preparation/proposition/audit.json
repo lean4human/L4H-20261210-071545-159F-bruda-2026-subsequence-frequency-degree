@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length-one blocks remain maximal. The lower bound of two runs guarantees the resulting word is nonempty.",
+      "clause": "binary-runs",
+      "conclusion": "The representation yields the specified run count and ordered lengths and covers every qualifying binary pattern by its first bit and run decomposition.",
+      "definitions": "A run is a maximal interval of equal bits. Replicate creates a constant block and Boolean negation alternates neighboring block values.",
+      "dependencies": "The definition uses Bool, List.replicate and list concatenation. Its domain guards occur in the final target.",
+      "hypotheses": "Each input length is positive, so all listed blocks survive and each neighbor has a different bit.",
+      "nonvacuity": "Starting with false and taking lengths two and three gives a qualifying pattern with five letters.",
+      "quantifiers": "The target ranges over both starting bits and every finite list of positive run lengths with at least two entries.",
+      "scope_and_credit": "This is the binary-word and maximal-run convention in Bruda Definition 1.3, with ordered positive lengths as in the dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A host length of zero is permitted in the count. The final comparisons concern sufficiently large n. A frequency of zero and a one-run pattern fall outside the original hypotheses.",
+      "clause": "natural-parameters",
+      "conclusion": "The same hypotheses govern both directions of the classification for every eligible binary pattern and positive k.",
+      "definitions": "Bool models the two letters. The type of the list entries, k and the host length is the natural numbers.",
+      "dependencies": "The guards are explicit in wishpool_target_prop. The eventual cutover N appears in the polynomial clause below.",
+      "hypotheses": "The outer implications require at least two runs, strictly positive run lengths for every list entry and strictly positive k.",
+      "nonvacuity": "The list of lengths one and one satisfies the run hypotheses, and k equal to one meets the count hypothesis.",
+      "quantifiers": "The proposition universally quantifies over the initial bit, the run-length list and k. Its eventual agreement then universally quantifies over natural n above the chosen threshold.",
+      "scope_and_credit": "Bruda Definition 1.2 allows nonnegative count arguments in general, and Theorem 1.4 and §4.2 specialize to positive k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Short hosts have zero occurrences of a longer pattern. Equal subsequence values from distinct position choices contribute separately.",
+      "clause": "position-multiplicity",
+      "conclusion": "List.count gives the exact occurrence number with multiplicity. The filtered cardinality compares that number to k and implements B_p(n,k).",
+      "definitions": "List.ofFn orders a host by its finite positions. The sublists of length equal to the pattern length enumerate increasing choices of positions with multiplicity.",
+      "dependencies": "The Lean target uses the Mathlib list and finite enumeration interfaces. The pinned ExactDeckCore lemma identifies its single-word list count with scatteredCount.",
+      "hypotheses": "The occurrence selects strictly increasing positions whose letters spell the pattern. The host and pattern use the same binary alphabet.",
+      "nonvacuity": "The host equal to the pattern admits exactly one subsequence with all positions selected, so the k equal to one filter can contain a word.",
+      "quantifiers": "For fixed pattern, n and k, the count ranges over all functions from Fin n to Bool, taking every host word once.",
+      "scope_and_credit": "Bruda Definitions 1.1 and 1.2 specify occurrences and B_p. The TrureTuring declaration concerns occurrence counting in one host.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound is at least one. The zero polynomial has bottom degree, so it cannot witness equality with the bound.",
+      "clause": "eventual-degree-equivalence",
+      "conclusion": "The existence of a polynomial with exactly the indicated degree and eventual equality to the counting function is equivalent in both directions to the arithmetic criterion.",
+      "definitions": "The degree bound is the pattern length minus its number of runs plus one. Polynomial.degree takes values in WithBot naturals.",
+      "dependencies": "Theorem 1.4 provides eventual polynomiality and the upper bound as source background. The Lean obligation expresses the degree-equality classification directly with an existential witness.",
+      "hypotheses": "The length of the pattern is at least the number of runs by positivity of all run lengths. Natural subtraction thus agrees with the ordinary subtraction in the bound.",
+      "nonvacuity": "The established eventual polynomial is unique because agreeing at infinitely many natural arguments determines a polynomial. Its rational coefficients are fixed by interpolation from finitely many integer count values.",
+      "quantifiers": "The choice of P and threshold N is existential for each fixed pattern and k. Eventual equality must hold for every natural n with N at most n.",
+      "scope_and_credit": "Bruda posed the equality classification in §4.2. The counterexample credited to Vito concerns the necessity of Bruda’s two sufficient conditions. The full classification is credited to Schubr.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An initial, terminal or interior singleton supplies the same disjunct. The two-run case is included when a run is a singleton.",
+      "clause": "singleton-run",
+      "conclusion": "A singleton run makes the criterion true on its own. In the equivalence this suffices for degree equal to the bound.",
+      "definitions": "Membership of one in the run-length list is exactly the existence of a run of length one.",
+      "dependencies": "The classification uses list membership and the outer positivity implication. The eventual degree obligation stands on the left of the equivalence.",
+      "hypotheses": "The outer guards already require positive run lengths and at least two entries. In the other two branches, absence of one is equivalent to all lengths being at least two.",
+      "nonvacuity": "A pattern of two distinct bits has two singleton runs and lies in the stated domain for every positive occurrence count.",
+      "quantifiers": "The singleton disjunct is available for any positive k and any allowed run count, with the singleton anywhere in the ordered list.",
+      "scope_and_credit": "This case is already sufficient in Bruda Theorem 1.4(i) and is retained as the first branch of the full classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m equal to b there is exactly one term. At the last index m - b + 1 the first binomial coefficient is one. All index subtractions have nonnegative values.",
+      "clause": "two-run-sum",
+      "conclusion": "The weighted sum equals k. Each weight chooses b - 1 positions from the m - j later letters using one-based j, and the other coefficient chooses a of the preceding u_j letters.",
+      "definitions": "The lengths a and b are the first and last lengths in the two-entry list. Fin index j represents index j.val plus one in the displayed sum.",
+      "dependencies": "The branch guards select the two end lengths. Monotone on the finite ordered type and pointwise range bounds give the displayed chain. Nat.choose provides both coefficients.",
+      "hypotheses": "In this branch a and b are at least two and k is positive. The constraints are b ≤ m ≤ b + k - 1 and a ≤ u_j ≤ a + k - 1 at every index.",
+      "nonvacuity": "For the recorded pattern 0011 and k equal to five, m equals three and u is the pair two and three. The weights two and one give count five.",
+      "quantifiers": "When there are exactly two nonsingleton runs, the criterion existentially quantifies over m and a monotone natural-valued tuple indexed by Fin (m + 1 - b).",
+      "scope_and_credit": "Bruda §4.2 motivates the full classification with the 0011 example. Schubr gives the two-run attainability criterion, and the pinned dossier gives the bounded binomial sum in equation (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Three runs already belong in the product branch. The choice of both lower bounds gives product one, valid for k equal to one.",
+      "clause": "boundary-product",
+      "conclusion": "The product of the two end-run binomial coefficients equals k. At least three runs and the absence of a singleton select this branch.",
+      "definitions": "The two inputs to the criterion are the first and last lengths, recovered by headD on the list and its reverse. The list length guard ensures both indices are present.",
+      "dependencies": "The Lean branch passes the actual ends of the list to brudaBoundaryCriterion. Its multiplication and Nat.choose use natural numbers.",
+      "hypotheses": "All run lengths are at least two and k is positive. A is between the first length and that length plus k minus one, and B has the corresponding last-length bounds.",
+      "nonvacuity": "For three runs all of length two, A and B equal to two give product one within both bounds.",
+      "quantifiers": "With at least three nonsingleton runs, the branch requires the existence of two natural numbers A and B with the stated separate bounds.",
+      "scope_and_credit": "The first and last run criterion is Schubr’s written classification as transcribed in the pinned dossier equation (2). Bruda’s earlier boundary condition gives sufficiency in a subset of this branch.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e08fcaf09094318286b1bd0d0570495e25d7065d325b917bc9df59d8636a157b",
+  "repository": "lean4human/L4H-20261210-071545-159F-bruda-2026-subsequence-frequency-degree",
+  "reviewer_operation": "site-review-QbeJUlpempiw9mTW1ZACUleZ-q1HrvNQ7jHSlwoy-BY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final sentence of Bruda §4.2 requests complete classification under Definitions 1.1–1.3 and Theorem 1.4. The frozen README states the resulting equivalence. Its binary domain, position multiplicity, eventual degree, and all three branches are each anchored below. The bounded cases follow the pinned dossier’s statement of Schubr’s classification, including its two-run arithmetic translation. The claims about other alphabets and bounds on individual host counts belong to the separate questions in §§4.1, 4.3 and 4.4.",
+  "source_digest": "a205b61dda4dd107cdfadff7693de4213341308c705b04b84b8f5a1b1021be57",
+  "target_id": "proposition"
+}
